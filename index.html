@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas Roastery — Café de Spécialité (Demo Concept)</title>
+  <meta name="description" content="Le café de spécialité fraîchement torréfié au Maroc, livré chez vous en 24h–48h. 100% Arabica sélectionné." />
+
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: {
+              950: '#140E0C',
+              900: '#181210',
+              800: '#231A16',
+              700: '#342721',
+              600: '#4A3931',
+            },
+            cream: {
+              50: '#FDFBF8',
+              100: '#FAF7F2',
+              200: '#F2EBE1',
+              300: '#E5D9C8',
+            },
+            caramel: {
+              400: '#D98E45',
+              500: '#C27D38',
+              600: '#A66526',
+              700: '#854E1B',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 10px 35px -10px rgba(24, 18, 16, 0.12)',
+            'warm-lg': '0 20px 50px -15px rgba(24, 18, 16, 0.18)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom subtle scrollbar & transitions */
+    body {
+      background-color: #FAF7F2;
+      color: #181210;
+    }
+    .cart-drawer-enter {
+      transform: translateX(0%);
+    }
+    .cart-drawer-leave {
+      transform: translateX(100%);
+    }
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-toast {
+      animation: toastIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-espresso-900 bg-cream-100 selection:bg-caramel-500 selection:text-white">
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header id="main-header" class="sticky top-0 z-40 bg-cream-100/90 backdrop-blur-md border-b border-cream-300/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo + Demo Concept Badge -->
+        <a href="#" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-espresso-900 text-caramel-400 flex items-center justify-center shadow-sm group-hover:bg-espresso-800 transition-colors">
+            <!-- Minimal Coffee Bean / Roaster SVG Icon -->
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18.5 5.5c2.5 2.5 2 7.5-1.5 11s-8.5 4-11 1.5-2-7.5 1.5-11 8.5-4 11-1.5Z"/>
+              <path d="M18 6c-2 3-5 4-6 6s-2 4-6 6"/>
+            </svg>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2.5">
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso-900">
+              Atlas Roastery
+            </span>
+            <span class="inline-flex items-center w-fit px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-caramel-500/15 text-caramel-700 border border-caramel-500/25">
+              Demo Concept
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8" aria-label="Navigation principale">
+          <a href="#cafes" class="text-sm font-medium text-espresso-700 hover:text-caramel-600 transition-colors">Nos Cafés</a>
+          <a href="#savoir-faire" class="text-sm font-medium text-espresso-700 hover:text-caramel-600 transition-colors">Notre Savoir-Faire</a>
+          <a href="#avis" class="text-sm font-medium text-espresso-700 hover:text-caramel-600 transition-colors">Avis</a>
+        </nav>
+
+        <!-- Actions: Cart Button + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            id="open-cart-btn"
+            type="button"
+            aria-label="Ouvrir le panier"
+            class="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-espresso-900 text-cream-50 hover:bg-espresso-800 active:scale-[0.98] transition-all shadow-sm cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-caramel-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="hidden sm:inline text-sm font-semibold">Panier</span>
+            <span
+              id="header-cart-count"
+              class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full text-xs font-bold bg-caramel-500 text-white transition-transform duration-200"
+            >
+              0
+            </span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Menu"
+            aria-expanded="false"
+            class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl border border-cream-300 bg-cream-50 text-espresso-900 hover:bg-cream-200 transition-colors"
+          >
+            <svg id="mobile-menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" x2="20" y1="6" y2="6"/>
+              <line x1="4" x2="20" y1="12" y2="12"/>
+              <line x1="4" x2="20" y1="18" y2="18"/>
+            </svg>
+            <svg id="mobile-menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"/>
+              <path d="m6 6 12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-cream-300/70">
+        <nav class="flex flex-col space-y-2">
+          <a href="#cafes" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-espresso-800 hover:bg-cream-200 transition-colors">Nos Cafés</a>
+          <a href="#savoir-faire" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-espresso-800 hover:bg-cream-200 transition-colors">Notre Savoir-Faire</a>
+          <a href="#avis" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium text-espresso-800 hover:bg-cream-200 transition-colors">Avis Clients</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-espresso-900 text-cream-50">
+      <!-- Background Photography with Espresso Gradient Fallback -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1920&q=85"
+          alt="Café de spécialité fraîchement torréfié"
+          class="w-full h-full object-cover object-center opacity-40"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-espresso-950/95 via-espresso-900/85 to-espresso-900/60"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/80 via-transparent to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="max-w-2xl">
+          <!-- Eyebrow -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-caramel-400 text-xs font-semibold tracking-wider uppercase mb-6">
+            <span class="w-2 h-2 rounded-full bg-caramel-400 animate-pulse"></span>
+            Micro-Torréfaction Artisanale au Maroc
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-cream-50 mb-6">
+            Le café de spécialité fraîchement torréfié, livré chez vous
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="text-base sm:text-lg text-cream-200/90 leading-relaxed mb-9 max-w-xl">
+            Des micro-lots 100% Arabica sourcés avec soin, torréfiés en petites quantités chaque semaine pour révéler toute la richesse aromatique dans votre tasse.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-wrap items-center gap-4 mb-12">
+            <a
+              href="#cafes"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-caramel-500 hover:bg-caramel-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-caramel-600/25 active:scale-[0.98] transition-all"
+            >
+              Découvrir nos cafés
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+            <a
+              href="#savoir-faire"
+              class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-cream-50 font-medium text-sm sm:text-base backdrop-blur-sm transition-all"
+            >
+              Notre savoir-faire
+            </a>
+          </div>
+
+          <!-- 3 Trust Badges -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-white/15">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-caramel-500/20 border border-caramel-400/30 flex items-center justify-center text-caramel-400 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-cream-50">Torréfaction artisanale</p>
+                <p class="text-xs text-cream-300/80">Petits lots chaque semaine</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-caramel-500/20 border border-caramel-400/30 flex items-center justify-center text-caramel-400 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                  <path d="M15 18H9"/>
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                  <circle cx="17" cy="18" r="2"/>
+                  <circle cx="7" cy="18" r="2"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-cream-50">Livraison 24h–48h</p>
+                <p class="text-xs text-cream-300/80">Partout au Maroc</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-caramel-500/20 border border-caramel-400/30 flex items-center justify-center text-caramel-400 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-cream-50">100% Arabica sélectionné</p>
+                <p class="text-xs text-cream-300/80">Score SCA &gt; 84 points</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CATALOGUE PRODUITS (#cafes) ==================== -->
+    <section id="cafes" class="py-20 sm:py-24 bg-cream-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-xl">
+            <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Collection Saisonnière</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+              Nos Cafés de Spécialité
+            </h2>
+            <p class="text-espresso-600 mt-3 text-sm sm:text-base">
+              Choisissez votre origine préférée ainsi que la mouture adaptée à votre méthode d'extraction. Tous nos paquets sont conditionnés en sachets de 250g avec valve fraîcheur.
+            </p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cream-200/80 border border-cream-300 text-xs font-medium text-espresso-800 w-fit">
+            <svg class="w-4 h-4 text-caramel-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4"/>
+              <path d="M12 8h.01"/>
+            </svg>
+            Livraison offerte dès 250 DH d'achat
+          </div>
+        </div>
+
+        <!-- Product Grid (Rendered dynamically via JS for clean state sync) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+          <!-- Cards injected by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NOTRE SAVOIR-FAIRE (#savoir-faire) ==================== -->
+    <section id="savoir-faire" class="py-20 sm:py-24 bg-cream-200/60 border-y border-cream-300/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Pourquoi Nous Choisir</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+            L'exigence du grain à la tasse
+          </h2>
+          <p class="text-espresso-600 mt-3 text-sm sm:text-base">
+            Nous travaillons en direct avec des coopératives engagées pour vous offrir un café d'une fraîcheur incomparable, torréfié sur commande.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Pillar 1 -->
+          <div class="bg-cream-50 rounded-2xl p-6 border border-cream-300/80 shadow-warm hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-xl bg-espresso-900 text-caramel-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v4"/>
+                <path d="m16.2 7.8 2.9-2.9"/>
+                <path d="M18 12h4"/>
+                <path d="m16.2 16.2 2.9 2.9"/>
+                <path d="M12 18v4"/>
+                <path d="m4.9 19.1 2.9-2.9"/>
+                <path d="M2 12h4"/>
+                <path d="m4.9 4.9 2.9 2.9"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-espresso-900 mb-2">Torréfié à la demande</h3>
+            <p class="text-sm text-espresso-600 leading-relaxed">
+              Chaque paquet est torréfié en petits lots quelques jours avant expédition pour préserver l'intégralité des arômes.
+            </p>
+          </div>
+
+          <!-- Pillar 2 -->
+          <div class="bg-cream-50 rounded-2xl p-6 border border-cream-300/80 shadow-warm hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-xl bg-espresso-900 text-caramel-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                <path d="M2 12h20"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-espresso-900 mb-2">Sourcing éthique</h3>
+            <p class="text-sm text-espresso-600 leading-relaxed">
+              Traçabilité complète jusqu'à la ferme en Éthiopie, Colombie et Pérou, avec une rémunération juste des producteurs.
+            </p>
+          </div>
+
+          <!-- Pillar 3 -->
+          <div class="bg-cream-50 rounded-2xl p-6 border border-cream-300/80 shadow-warm hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-xl bg-espresso-900 text-caramel-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                <line x1="6" x2="6" y1="2" y2="4"/>
+                <line x1="10" x2="10" y1="2" y2="4"/>
+                <line x1="14" x2="14" y1="2" y2="4"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-espresso-900 mb-2">Mouture sur-mesure</h3>
+            <p class="text-sm text-espresso-600 leading-relaxed">
+              Disponible en grains entiers pour les amateurs de moulin, ou fraîchement moulu juste avant l'emballage.
+            </p>
+          </div>
+
+          <!-- Pillar 4 -->
+          <div class="bg-cream-50 rounded-2xl p-6 border border-cream-300/80 shadow-warm hover:-translate-y-1 transition-transform duration-300">
+            <div class="w-12 h-12 rounded-xl bg-espresso-900 text-caramel-400 flex items-center justify-center mb-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="14" x="2" y="5" rx="2"/>
+                <line x1="2" x2="22" y1="10" y2="10"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-espresso-900 mb-2">Paiement à la livraison</h3>
+            <p class="text-sm text-espresso-600 leading-relaxed">
+              Commandez en 30 secondes et réglez en espèces directement à la réception partout au Maroc en 24h–48h.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== AVIS CLIENTS (#avis) ==================== -->
+    <section id="avis" class="py-20 sm:py-24 bg-cream-100">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Témoignages</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900 mt-2">
+            Ce que disent nos amateurs de café
+          </h2>
+          <p class="text-espresso-600 mt-3 text-sm sm:text-base">
+            Plus de 1 200 amateurs de café de spécialité nous font confiance chaque matin à travers le Maroc.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Review 1 -->
+          <article class="bg-cream-50 rounded-2xl p-7 border border-cream-300/80 shadow-warm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-caramel-500 mb-4" aria-label="5 étoiles sur 5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-espresso-800 text-sm sm:text-base leading-relaxed italic">
+                "L'Atlas Signature Blend en grains est devenu mon indispensable du matin. Une crema magnifique en espresso et de vraies notes de noisette grillée. Reçu en 24h à Casablanca !"
+              </p>
+            </div>
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-cream-200">
+              <div>
+                <p class="font-semibold text-sm text-espresso-900">Salma B.</p>
+                <p class="text-xs text-espresso-600">Casablanca</p>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                Achat vérifié
+              </span>
+            </div>
+          </article>
+
+          <!-- Review 2 -->
+          <article class="bg-cream-50 rounded-2xl p-7 border border-cream-300/80 shadow-warm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-caramel-500 mb-4" aria-label="5 étoiles sur 5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-espresso-800 text-sm sm:text-base leading-relaxed italic">
+                "Enfin un vrai Yirgacheffe floral et lumineux au Maroc ! Préparé en V60, on sent immédiatement la bergamote et la pêche. L'odeur dès l'ouverture du sachet est incroyable."
+              </p>
+            </div>
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-cream-200">
+              <div>
+                <p class="font-semibold text-sm text-espresso-900">Youssef M.</p>
+                <p class="text-xs text-espresso-600">Rabat</p>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                Achat vérifié
+              </span>
+            </div>
+          </article>
+
+          <!-- Review 3 -->
+          <article class="bg-cream-50 rounded-2xl p-7 border border-cream-300/80 shadow-warm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1 text-caramel-500 mb-4" aria-label="5 étoiles sur 5">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-espresso-800 text-sm sm:text-base leading-relaxed italic">
+                "Service impeccable et commande super fluide. Le Colombie Huila moulu est très équilibré, doux et gourmand sans aucune amertume. Je recommande les yeux fermés."
+              </p>
+            </div>
+            <div class="flex items-center justify-between mt-6 pt-4 border-t border-cream-200">
+              <div>
+                <p class="font-semibold text-sm text-espresso-900">Karim E.</p>
+                <p class="text-xs text-espresso-600">Marrakech</p>
+              </div>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                Achat vérifié
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-espresso-950 text-cream-200 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Info -->
+        <div>
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="font-serif text-2xl font-bold text-cream-50">Atlas Roastery</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-caramel-500/20 text-caramel-400 border border-caramel-500/30">
+              Demo Concept
+            </span>
+          </div>
+          <p class="text-sm text-cream-300/75 leading-relaxed max-w-sm">
+            Atelier de micro-torréfaction artisanale dédié au café de spécialité 100% Arabica. Ceci est une démonstration interactive de concept e-commerce.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-caramel-400 mb-4">Navigation</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#cafes" class="text-cream-300/80 hover:text-cream-50 transition-colors">Nos Cafés de Spécialité</a></li>
+            <li><a href="#savoir-faire" class="text-cream-300/80 hover:text-cream-50 transition-colors">Notre Savoir-Faire</a></li>
+            <li><a href="#avis" class="text-cream-300/80 hover:text-cream-50 transition-colors">Avis Clients</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-widest text-caramel-400 mb-4">Contact & Atelier</h3>
+          <ul class="space-y-2.5 text-sm text-cream-300/80">
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-caramel-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              hello@atlasroastery.ma
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-caramel-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Marrakech &amp; Casablanca, Maroc
+            </li>
+            <li class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-caramel-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Lun – Sam : 9h00 – 19h00
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/60">
+        <p>&copy; <span id="current-year"></span> Atlas Roastery — Café de Spécialité (Demo Concept). Tous droits réservés.</p>
+        <p>Conçu pour une expérience fluide sur mobile &amp; desktop.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <!-- Backdrop -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-espresso-950/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Drawer Panel -->
+    <aside
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Votre panier"
+      class="fixed inset-y-0 right-0 w-full max-w-md bg-cream-50 shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300 ease-out"
+    >
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-6 py-5 border-b border-cream-300/80 bg-cream-100">
+        <div class="flex items-center gap-2.5">
+          <h2 class="font-serif text-xl font-bold text-espresso-900">Votre Panier</h2>
+          <span id="drawer-cart-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-espresso-900 text-cream-50">0</span>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          aria-label="Fermer le panier"
+          class="p-2 rounded-xl text-espresso-700 hover:bg-cream-200 hover:text-espresso-900 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/>
+            <path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Body (Scrollable) -->
+      <div id="cart-body" class="flex-1 overflow-y-auto px-6 py-5 space-y-5">
+        <!-- Free Shipping Progress Banner -->
+        <div id="shipping-banner" class="hidden rounded-xl p-3.5 bg-cream-200/70 border border-cream-300 text-xs">
+          <div class="flex items-center justify-between mb-1.5">
+            <span id="shipping-text" class="font-medium text-espresso-800"></span>
+            <span id="shipping-pct" class="font-bold text-caramel-700"></span>
+          </div>
+          <div class="w-full h-1.5 bg-cream-300 rounded-full overflow-hidden">
+            <div id="shipping-bar" class="h-full bg-caramel-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Empty Cart State -->
+        <div id="cart-empty-state" class="py-16 text-center">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-cream-200 text-espresso-600 flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <path d="M3 6h18"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <h3 class="font-serif text-lg font-bold text-espresso-900 mb-1">Votre panier est vide</h3>
+          <p class="text-sm text-espresso-600 mb-6">Découvrez nos cafés fraîchement torréfiés et ajoutez votre sélection.</p>
+          <button
+            id="empty-browse-btn"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-espresso-900 text-cream-50 text-sm font-semibold hover:bg-espresso-800 transition-colors cursor-pointer"
+          >
+            Parcourir nos cafés
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-list" class="space-y-3.5 hidden"></div>
+
+        <!-- Quick COD Checkout Form -->
+        <div id="cart-checkout-section" class="hidden pt-4 border-t border-cream-300/80 space-y-4">
+          <!-- Totals -->
+          <div class="bg-cream-100 rounded-xl p-4 border border-cream-300/70 space-y-2 text-sm">
+            <div class="flex justify-between text-espresso-700">
+              <span>Sous-total</span>
+              <span id="cart-subtotal" class="font-medium">0 DH</span>
+            </div>
+            <div class="flex justify-between text-espresso-700">
+              <span>Livraison (24h–48h)</span>
+              <span id="cart-shipping" class="font-medium">25 DH</span>
+            </div>
+            <div class="flex justify-between text-base font-bold text-espresso-900 pt-2 border-t border-cream-300/80">
+              <span>Total à payer</span>
+              <span id="cart-total" class="text-caramel-700">0 DH</span>
+            </div>
+          </div>
+
+          <!-- COD Form -->
+          <form id="cod-checkout-form" class="space-y-3" novalidate>
+            <h3 class="font-serif text-base font-bold text-espresso-900">Commande Rapide (Paiement à la livraison)</h3>
+
+            <div>
+              <label for="customer-name" class="block text-xs font-semibold text-espresso-700 mb-1">Nom complet *</label>
+              <input
+                id="customer-name"
+                type="text"
+                required
+                placeholder="Ex: Amine Benali"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 placeholder:text-espresso-600/40 focus:outline-none focus:ring-2 focus:ring-caramel-500/40 focus:border-caramel-500 transition-all"
+              />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="customer-phone" class="block text-xs font-semibold text-espresso-700 mb-1">Téléphone *</label>
+                <input
+                  id="customer-phone"
+                  type="tel"
+                  required
+                  placeholder="06 XX XX XX XX"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 placeholder:text-espresso-600/40 focus:outline-none focus:ring-2 focus:ring-caramel-500/40 focus:border-caramel-500 transition-all"
+                />
+              </div>
+              <div>
+                <label for="customer-city" class="block text-xs font-semibold text-espresso-700 mb-1">Ville *</label>
+                <select
+                  id="customer-city"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-espresso-900 focus:outline-none focus:ring-2 focus:ring-caramel-500/40 focus:border-caramel-500 transition-all"
+                >
+                  <option value="Casablanca">Casablanca</option>
+                  <option value="Rabat">Rabat</option>
+                  <option value="Marrakech">Marrakech</option>
+                  <option value="Tanger">Tanger</option>
+                  <option value="Agadir">Agadir</option>
+                  <option value="Fès">Fès</option>
+                  <option value="Autre ville">Autre ville</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Inline Form Error Message -->
+            <p id="form-error-msg" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-5 rounded-xl bg-caramel-500 hover:bg-caramel-600 text-white font-semibold text-sm shadow-md shadow-caramel-600/20 active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>Commander (Paiement à la livraison)</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Instant Order Confirmation State -->
+        <div id="order-confirmation-state" class="hidden py-6 text-center space-y-5">
+          <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-espresso-900 text-caramel-400 mb-2" id="confirm-order-number">#ATR-0000</span>
+            <h3 class="font-serif text-2xl font-bold text-espresso-900">Commande confirmée !</h3>
+            <p class="text-sm text-espresso-600 mt-1.5" id="confirm-customer-greeting"></p>
+          </div>
+
+          <div class="bg-cream-100 rounded-xl p-4 border border-cream-300/80 text-left space-y-2.5 text-sm">
+            <p class="text-xs font-bold uppercase tracking-wider text-espresso-600">Récapitulatif</p>
+            <div id="confirm-items-summary" class="space-y-1.5 text-espresso-800"></div>
+            <div class="pt-2.5 border-t border-cream-300 flex justify-between font-bold text-espresso-900">
+              <span>Total (Paiement à la livraison)</span>
+              <span id="confirm-total" class="text-caramel-700"></span>
+            </div>
+          </div>
+
+          <p class="text-xs text-espresso-600">
+            Note : Ceci est une commande de démonstration (Demo Concept). Aucun paiement réel n'est requis.
+          </p>
+
+          <button
+            id="continue-browsing-btn"
+            type="button"
+            class="w-full py-3 px-5 rounded-xl bg-espresso-900 hover:bg-espresso-800 text-cream-50 font-semibold text-sm transition-colors cursor-pointer"
+          >
+            Continuer la visite
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== LIGHTWEIGHT VANILLA JAVASCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Product Catalog Data (4 Specialty Coffees)
+      const PRODUCTS = [
+        {
+          id: 'atlas-signature',
+          name: 'Atlas Signature Blend',
+          origin: 'Brésil & Colombie',
+          roast: 'Torréfaction Médium',
+          notes: 'Chocolat noir & Noisette',
+          price: 120,
+          weight: '250g',
+          badge: 'Best-seller',
+          badgeColor: 'bg-caramel-500 text-white',
+          image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'ethiopie-yirgacheffe',
+          name: 'Éthiopie Yirgacheffe',
+          origin: 'Éthiopie — Lavé',
+          roast: 'Torréfaction Claire',
+          notes: 'Jasmin, Bergamote & Pêche',
+          price: 145,
+          weight: '250g',
+          badge: 'Fruité',
+          badgeColor: 'bg-espresso-900 text-cream-50',
+          image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'colombie-huila',
+          name: 'Colombie Huila',
+          origin: 'Colombie — Altitude 1750m',
+          roast: 'Torréfaction Médium',
+          notes: 'Caramel beurre salé & Agrumes',
+          price: 135,
+          weight: '250g',
+          badge: 'Équilibré',
+          badgeColor: 'bg-espresso-900 text-cream-50',
+          image: 'https://images.unsplash.com/photo-1611854779393-1b2da9d400fe?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'perou-decafeine',
+          name: 'Pérou Décaféiné Doux',
+          origin: 'Pérou — Méthode Eau',
+          roast: 'Torréfaction Médium',
+          notes: 'Amande grillée & Cacao',
+          price: 115,
+          weight: '250g',
+          badge: 'Sans caféine',
+          badgeColor: 'bg-emerald-800 text-white',
+          image: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=800&q=80'
+        }
+      ];
+
+      const FREE_SHIPPING_THRESHOLD = 250;
+      const SHIPPING_FEE = 25;
+
+      // 2. Application State
+      // Selected grind per product card: { [productId]: 'Grains' | 'Moulu' }
+      const selectedGrinds = {};
+      PRODUCTS.forEach(p => { selectedGrinds[p.id] = 'Grains'; });
+
+      // Cart array: [{ key, productId, name, price, grind, qty, image }]
+      let cart = [];
+
+      // 3. DOM References
+      const productsGrid = document.getElementById('products-grid');
+      const headerCartCount = document.getElementById('header-cart-count');
+      const drawerCartCount = document.getElementById('drawer-cart-count');
+
+      const cartOverlay = document.getElementById('cart-overlay');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const openCartBtn = document.getElementById('open-cart-btn');
+      const closeCartBtn = document.getElementById('close-cart-btn');
+      const emptyBrowseBtn = document.getElementById('empty-browse-btn');
+
+      const shippingBanner = document.getElementById('shipping-banner');
+      const shippingText = document.getElementById('shipping-text');
+      const shippingPct = document.getElementById('shipping-pct');
+      const shippingBar = document.getElementById('shipping-bar');
+
+      const cartEmptyState = document.getElementById('cart-empty-state');
+      const cartItemsList = document.getElementById('cart-items-list');
+      const cartCheckoutSection = document.getElementById('cart-checkout-section');
+      const orderConfirmationState = document.getElementById('order-confirmation-state');
+
+      const cartSubtotalEl = document.getElementById('cart-subtotal');
+      const cartShippingEl = document.getElementById('cart-shipping');
+      const cartTotalEl = document.getElementById('cart-total');
+
+      const codForm = document.getElementById('cod-checkout-form');
+      const formErrorMsg = document.getElementById('form-error-msg');
+      const continueBrowsingBtn = document.getElementById('continue-browsing-btn');
+      const toastContainer = document.getElementById('toast-container');
+
+      // Mobile menu refs
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileIconOpen = document.getElementById('mobile-menu-icon-open');
+      const mobileIconClose = document.getElementById('mobile-menu-icon-close');
+
+      // Set current year in footer
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 4. Render Product Cards
+      function renderProducts() {
+        productsGrid.innerHTML = PRODUCTS.map(product => {
+          const currentGrind = selectedGrinds[product.id];
+          return `
+            <article class="group bg-cream-50 rounded-2xl border border-cream-300/80 overflow-hidden shadow-warm hover:shadow-warm-lg transition-all duration-300 flex flex-col">
+              <!-- Image Container -->
+              <div class="relative aspect-[4/3] bg-espresso-900 overflow-hidden">
+                <img
+                  src="${product.image}"
+                  alt="${product.name}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/600x450/231A16/FAF7F2?text=Atlas+Roastery'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/50 via-transparent to-transparent"></div>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold tracking-wide shadow-sm ${product.badgeColor}">
+                  ${product.badge}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-espresso-950/75 text-cream-100 backdrop-blur-sm">
+                  ${product.weight}
+                </span>
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-caramel-600 mb-1">
+                    ${product.origin} &bull; ${product.roast}
+                  </p>
+                  <h3 class="font-serif text-xl font-bold text-espresso-900 leading-snug">
+                    ${product.name}
+                  </h3>
+                  <p class="text-sm text-espresso-600 mt-1.5 flex items-start gap-1.5">
+                    <span class="text-caramel-500 font-semibold">Notes :</span>
+                    <span>${product.notes}</span>
+                  </p>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-cream-200 space-y-4">
+                  <!-- Grind Selector -->
+                  <div>
+                    <span class="block text-[11px] font-semibold uppercase tracking-wider text-espresso-600 mb-2">Mouture</span>
+                    <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-cream-200/80 border border-cream-300/60" role="group" aria-label="Choix de mouture pour ${product.name}">
+                      <button
+                        type="button"
+                        data-grind-btn="${product.id}"
+                        data-grind="Grains"
+                        class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                          currentGrind === 'Grains'
+                            ? 'bg-espresso-900 text-cream-50 shadow-sm'
+                            : 'text-espresso-700 hover:text-espresso-900'
+                        }"
+                      >
+                        Grains
+                      </button>
+                      <button
+                        type="button"
+                        data-grind-btn="${product.id}"
+                        data-grind="Moulu"
+                        class="py-1.5 px-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                          currentGrind === 'Moulu'
+                            ? 'bg-espresso-900 text-cream-50 shadow-sm'
+                            : 'text-espresso-700 hover:text-espresso-900'
+                        }"
+                      >
+                        Moulu
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Price + Add Button -->
+                  <div class="flex items-center justify-between gap-3">
+                    <div>
+                      <span class="text-xl font-bold text-espresso-900">${product.price} DH</span>
+                    </div>
+                    <button
+                      type="button"
+                      data-add-to-cart="${product.id}"
+                      class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-xl bg-caramel-500 hover:bg-caramel-600 text-white text-xs sm:text-sm font-semibold shadow-sm active:scale-[0.97] transition-all cursor-pointer"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"/>
+                        <path d="M12 5v14"/>
+                      </svg>
+                      Ajouter au panier
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // 5. Cart Logic
+      function addToCart(productId) {
+        const product = PRODUCTS.find(p => p.id === productId);
+        if (!product) return;
+
+        const grind = selectedGrinds[productId] || 'Grains';
+        const key = `${productId}__${grind}`;
+        const existing = cart.find(item => item.key === key);
+
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            key,
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            grind,
+            qty: 1,
+            image: product.image
+          });
+        }
+
+        // Ensure confirmation view is reset if user adds a new item
+        orderConfirmationState.classList.add('hidden');
+        updateCartUI();
+        pulseHeaderBadge();
+        showToast(`${product.name} (${grind}) ajouté au panier`);
+      }
+
+      function updateItemQty(key, delta) {
+        const idx = cart.findIndex(item => item.key === key);
+        if (idx === -1) return;
+
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) {
+          cart.splice(idx, 1);
+        }
+        updateCartUI();
+      }
+
+      function removeItem(key) {
+        cart = cart.filter(item => item.key !== key);
+        updateCartUI();
+      }
+
+      function getCartTotals() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
+        const total = subtotal + shipping;
+        return { totalQty, subtotal, shipping, total };
+      }
+
+      function updateCartUI() {
+        const { totalQty, subtotal, shipping, total } = getCartTotals();
+
+        headerCartCount.textContent = totalQty;
+        drawerCartCount.textContent = totalQty;
+
+        // If confirmation state is currently visible, keep it visible until user clicks continue
+        if (!orderConfirmationState.classList.contains('hidden')) {
+          return;
+        }
+
+        if (cart.length === 0) {
+          cartEmptyState.classList.remove('hidden');
+          cartItemsList.classList.add('hidden');
+          cartCheckoutSection.classList.add('hidden');
+          shippingBanner.classList.add('hidden');
+          return;
+        }
+
+        cartEmptyState.classList.add('hidden');
+        cartItemsList.classList.remove('hidden');
+        cartCheckoutSection.classList.remove('hidden');
+        shippingBanner.classList.remove('hidden');
+
+        // Update free shipping progress bar
+        const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+        shippingBar.style.width = `${pct}%`;
+        shippingPct.textContent = `${pct}%`;
+        if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+          shippingText.textContent = 'Félicitations ! Vous bénéficiez de la livraison gratuite.';
+        } else {
+          const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+          shippingText.textContent = `Plus que ${remaining} DH pour la livraison gratuite`;
+        }
+
+        // Render cart items
+        cartItemsList.innerHTML = cart.map(item => `
+          <div class="flex gap-3.5 p-3 rounded-xl bg-white border border-cream-300/80 shadow-sm">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-16 h-16 rounded-lg object-cover shrink-0 bg-espresso-900"
+              onerror="this.src='https://placehold.co/100x100/231A16/FAF7F2?text=Cafe'"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-serif font-bold text-sm text-espresso-900 truncate">${item.name}</h4>
+                  <span class="inline-block text-[11px] font-medium text-caramel-700 bg-caramel-500/10 px-2 py-0.5 rounded-md mt-0.5">
+                    Mouture : ${item.grind}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  data-remove-item="${item.key}"
+                  aria-label="Retirer ${item.name}"
+                  class="text-espresso-600/60 hover:text-red-600 p-1 transition-colors cursor-pointer"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 6h18"/>
+                    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+                    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center rounded-lg border border-cream-300 bg-cream-100">
+                  <button
+                    type="button"
+                    data-qty-dec="${item.key}"
+                    aria-label="Diminuer la quantité"
+                    class="w-7 h-7 flex items-center justify-center text-espresso-800 hover:bg-cream-200 rounded-l-lg font-bold transition-colors cursor-pointer"
+                  >
+                    &minus;
+                  </button>
+                  <span class="w-8 text-center text-xs font-bold text-espresso-900">${item.qty}</span>
+                  <button
+                    type="button"
+                    data-qty-inc="${item.key}"
+                    aria-label="Augmenter la quantité"
+                    class="w-7 h-7 flex items-center justify-center text-espresso-800 hover:bg-cream-200 rounded-r-lg font-bold transition-colors cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
+                <span class="text-sm font-bold text-espresso-900">${item.price * item.qty} DH</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        // Update totals
+        cartSubtotalEl.textContent = `${subtotal} DH`;
+        cartShippingEl.textContent = shipping === 0 ? 'Gratuite' : `${shipping} DH`;
+        cartShippingEl.className = shipping === 0 ? 'font-semibold text-emerald-700' : 'font-medium';
+        cartTotalEl.textContent = `${total} DH`;
+      }
+
+      // 6. Drawer Open / Close
+      function openCart() {
+        cartOverlay.classList.remove('hidden');
+        cartOverlay.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          cartBackdrop.classList.remove('opacity-0');
+          cartDrawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeCart() {
+        cartBackdrop.classList.add('opacity-0');
+        cartDrawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          cartOverlay.classList.add('hidden');
+          cartOverlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }, 300);
+      }
+
+      // 7. Micro-interactions: Badge Pulse & Toast Notification
+      function pulseHeaderBadge() {
+        headerCartCount.classList.add('scale-125');
+        setTimeout(() => headerCartCount.classList.remove('scale-125'), 220);
+      }
+
+      function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'animate-toast pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl bg-espresso-900 text-cream-50 text-xs sm:text-sm font-medium shadow-warm-lg border border-white/10';
+        toast.innerHTML = `
+          <span class="w-6 h-6 rounded-full bg-caramel-500/20 text-caramel-400 flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span>${message}</span>
+          <button type="button" class="ml-2 text-caramel-400 hover:text-caramel-300 font-semibold underline cursor-pointer">Voir</button>
+        `;
+
+        toast.querySelector('button').addEventListener('click', () => {
+          openCart();
+          toast.remove();
+        });
+
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transform = 'translateY(8px)';
+          toast.style.transition = 'all 0.25s ease';
+          setTimeout(() => toast.remove(), 250);
+        }, 3200);
+      }
+
+      // 8. Event Listeners
+      // Product grid delegation (Grind toggle & Add to cart)
+      productsGrid.addEventListener('click', (e) => {
+        const grindBtn = e.target.closest('[data-grind-btn]');
+        if (grindBtn) {
+          const productId = grindBtn.getAttribute('data-grind-btn');
+          const grind = grindBtn.getAttribute('data-grind');
+          selectedGrinds[productId] = grind;
+          renderProducts();
+          return;
+        }
+
+        const addBtn = e.target.closest('[data-add-to-cart]');
+        if (addBtn) {
+          const productId = addBtn.getAttribute('data-add-to-cart');
+          addToCart(productId);
+        }
+      });
+
+      // Cart items delegation (+, -, remove)
+      cartItemsList.addEventListener('click', (e) => {
+        const incBtn = e.target.closest('[data-qty-inc]');
+        if (incBtn) {
+          updateItemQty(incBtn.getAttribute('data-qty-inc'), 1);
+          return;
+        }
+
+        const decBtn = e.target.closest('[data-qty-dec]');
+        if (decBtn) {
+          updateItemQty(decBtn.getAttribute('data-qty-dec'), -1);
+          return;
+        }
+
+        const remBtn = e.target.closest('[data-remove-item]');
+        if (remBtn) {
+          removeItem(remBtn.getAttribute('data-remove-item'));
+        }
+      });
+
+      // Drawer open/close triggers
+      openCartBtn.addEventListener('click', openCart);
+      closeCartBtn.addEventListener('click', closeCart);
+      cartBackdrop.addEventListener('click', closeCart);
+      emptyBrowseBtn.addEventListener('click', () => {
+        closeCart();
+        document.getElementById('cafes').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !cartOverlay.classList.contains('hidden')) {
+          closeCart();
+        }
+      });
+
+      // COD Checkout Form Submission
+      codForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formErrorMsg.classList.add('hidden');
+
+        const name = document.getElementById('customer-name').value.trim();
+        const phone = document.getElementById('customer-phone').value.trim();
+        const city = document.getElementById('customer-city').value;
+
+        if (name.length < 2) {
+          formErrorMsg.textContent = 'Veuillez saisir votre nom complet.';
+          formErrorMsg.classList.remove('hidden');
+          return;
+        }
+        if (phone.length < 8) {
+          formErrorMsg.textContent = 'Veuillez saisir un numéro de téléphone valide.';
+          formErrorMsg.classList.remove('hidden');
+          return;
+        }
+
+        // Generate demo order number
+        const orderNum = `#ATR-${Math.floor(1000 + Math.random() * 9000)}`;
+        const { total } = getCartTotals();
+
+        document.getElementById('confirm-order-number').textContent = orderNum;
+        document.getElementById('confirm-customer-greeting').textContent =
+          `Merci ${name} ! Votre commande sera expédiée vers ${city} sous 24h–48h.`;
+
+        document.getElementById('confirm-items-summary').innerHTML = cart.map(item => `
+          <div class="flex justify-between gap-2">
+            <span>${item.qty}x ${item.name} <span class="text-espresso-600 text-xs">(${item.grind})</span></span>
+            <span class="font-medium shrink-0">${item.price * item.qty} DH</span>
+          </div>
+        `).join('');
+
+        document.getElementById('confirm-total').textContent = `${total} DH`;
+
+        // Clear cart & show confirmation state
+        cart = [];
+        codForm.reset();
+        headerCartCount.textContent = '0';
+        drawerCartCount.textContent = '0';
+
+        shippingBanner.classList.add('hidden');
+        cartItemsList.classList.add('hidden');
+        cartCheckoutSection.classList.add('hidden');
+        cartEmptyState.classList.add('hidden');
+        orderConfirmationState.classList.remove('hidden');
+      });
+
+      continueBrowsingBtn.addEventListener('click', () => {
+        orderConfirmationState.classList.add('hidden');
+        updateCartUI();
+        closeCart();
+      });
+
+      // Mobile Menu Toggle
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        mobileIconOpen.classList.toggle('hidden');
+        mobileIconClose.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileIconOpen.classList.remove('hidden');
+          mobileIconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Initial Render
+      renderProducts();
+      updateCartUI();
+    })();
+  </script>
+</body>
+</html>
